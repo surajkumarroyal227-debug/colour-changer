@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini Projects</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+background:#f4f4f4;
+}
+
+.container{
+margin:20px;
+padding:20px;
+background:white;
+border-radius:10px;
+width:300px;
+margin-left:auto;
+margin-right:auto;
+box-shadow:0 0 10px gray;
+}
+
+button{
+padding:8px 15px;
+margin:5px;
+cursor:pointer;
+}
+
+input{
+padding:8px;
+margin:5px;
+}
+
+#clock{
+font-size:25px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Calculator <br>To Do List<br> Color Changer<br> Digital Clock
+</h1>
+
+<!-- Calculator -->
+
+<div class="container">
+
+<h2>Calculator</h2>
+
+<input type="number" id="num1" placeholder="Number 1">
+<input type="number" id="num2" placeholder="Number 2">
+
+<br>
+
+<button onclick="add()">+</button>
+<button onclick="sub()">-</button>
+<button onclick="mul()">*</button>
+<button onclick="div()">/</button>
+
+<p id="result"></p>
+
+</div>
+
+<!-- To Do List -->
+
+<div class="container">
+
+<h2>To Do List</h2>
+
+<input type="text" id="taskInput" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+
+<ul id="taskList"></ul>
+
+</div>
+
+<!-- Color Changer -->
+
+<div class="container">
+
+<h2>Color Changer</h2>
+
+<button onclick="changeColor()">Change Background</button>
+
+</div>
+
+<!-- Digital Clock -->
+
+<div class="container">
+
+<h2>Digital Clock</h2>
+
+<div id="clock"></div>
+
+</div>
+
+<script>
+
+function add(){
+let a=parseFloat(num1.value)
+let b=parseFloat(num2.value)
+result.innerText="Result: "+(a+b)
+}
+
+function sub(){
+let a=parseFloat(num1.value)
+let b=parseFloat(num2.value)
+result.innerText="Result: "+(a-b)
+}
+
+function mul(){
+let a=parseFloat(num1.value)
+let b=parseFloat(num2.value)
+result.innerText="Result: "+(a*b)
+}
+
+function div(){
+let a=parseFloat(num1.value)
+let b=parseFloat(num2.value)
+result.innerText="Result: "+(a/b)
+}
+
+function addTask(){
+let task=document.getElementById("taskInput").value
+
+let li=document.createElement("li")
+li.innerText=task
+
+document.getElementById("taskList").appendChild(li)
+}
+
+function changeColor(){
+let colors=["red","blue","green","yellow","pink","orange"]
+let random=colors[Math.floor(Math.random()*colors.length)]
+
+document.body.style.background=random
+}
+
+function clock(){
+let now=new Date()
+document.getElementById("clock").innerText=now.toLocaleTimeString()
+}
+
+setInterval(clock,1000)
+
+</script>
+
+</body>
+</html>
